@@ -1,0 +1,7 @@
+[tools]
+go = "1.26.2"
+
+[env]
+TERN_CONFIG = "internal/database/migrations/tern.conf"
+TERN_MIGRATIONS = "internal/database/migrations"
+_.file = ".env"
