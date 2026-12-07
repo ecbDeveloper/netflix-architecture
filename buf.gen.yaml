@@ -17,17 +17,5 @@ plugins:
     opt:
       - paths=source_relative
 
-  - remote: buf.build/grpc/python:v1.80.0
-    out: gen/python
-    include_imports: true
-
-  - remote: buf.build/protocolbuffers/python:v34.1
-    out: gen/python
-    include_imports: true
-
-  - remote: buf.build/protocolbuffers/pyi:v34.1
-    out: gen/python
-    include_imports: true
-
 inputs:
   - directory: proto

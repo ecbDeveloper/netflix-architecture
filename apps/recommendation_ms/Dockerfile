@@ -1,15 +1,25 @@
-FROM python:3.12-slim-bookworm
+FROM golang:tip-alpine3.24 AS build
 
-WORKDIR /app
+WORKDIR /
 
-COPY apps/recommendation_ms/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY gen/ gen/
+COPY apps/recommendation_ms/go.mod apps/recommendation_ms/go.sum apps/recommendation_ms/
 
-COPY gen/python/ gen/python
-COPY apps/recommendation_ms/ .
+WORKDIR /apps/recommendation_ms
+RUN go mod download
+
+COPY apps/recommendation_ms/ ./
+
+RUN CGO_ENABLED=0 GOOS=linux go build -o main ./cmd/main.go
+
+FROM gcr.io/distroless/base-debian12:nonroot
+
+WORKDIR /
+
+COPY --from=build /apps/recommendation_ms/main .
 
 EXPOSE 50052
 
-ENV PYTHONPATH=/app/gen/python
+USER nonroot:nonroot
 
-CMD ["python", "main.py"]
+ENTRYPOINT [ "./main" ]
