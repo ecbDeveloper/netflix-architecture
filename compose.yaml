@@ -42,8 +42,6 @@ services:
     depends_on:
       recommendation_db:
         condition: service_healthy
-      history_ms:
-        condition: service_started
 
   content_processing_ms:
     container_name: content_processing_ms
